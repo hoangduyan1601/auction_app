@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "AuctionClient\\AuctionClient.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "DauGiaApp\\AuctionServer.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

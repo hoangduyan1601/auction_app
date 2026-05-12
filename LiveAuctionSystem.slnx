@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Requirements/">
+    <File Path="actor_UC.txt" />
+    <File Path="database.txt" />
+    <File Path="giaithichmanguon.txt" />
+    <File Path="kientruchethong.txt" />
+  </Folder>
+  <Folder Name="/Requirements/UIDesign/">
+    <File Path="C:/Users/ADMIN/Downloads/DauGiaUI.drawio" />
+    <File Path="C:/Users/ADMIN/Downloads/DauGiaUIDesign.drawio (1).png" />
+    <File Path="kehoach.txt" />
+  </Folder>
+  <Project Path="AuctionClient/AuctionClient.csproj" Id="9e5bbbd5-98fd-4ed1-9c6e-3d474af0b72a" />
+  <Project Path="DauGiaApp/AuctionServer.csproj" />
+</Solution>

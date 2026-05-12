@@ -1,0 +1,18 @@
+LiveAuctionSystem (Solution)
+│
+├── AuctionServer (Project - Console App)
+│   ├── Models/              # Chứa các Class Database (User, Room, Item, Bid, DbContext)
+│   ├── Network/             # Chứa code xử lý Socket (TcpServerManager, ClientHandler)
+│   ├── Utils/               # Chứa các hằng số giao thức (Protocol) và hàm dùng chung
+│   ├── Migrations/          # (Sẽ tự động sinh ra khi chạy EF Core)
+│   └── Program.cs           # File chạy chính, khởi động Server
+│
+└── AuctionClient (Project - WinForms App)
+    ├── Forms/               # Chứa toàn bộ các giao diện UI (.cs và .Designer.cs)
+    │   ├── FormLogin.cs
+    │   ├── FormDashboard.cs
+    │   ├── FormRoomManager.cs
+    │   └── FormLiveRoom.cs
+    ├── Network/             # Chứa code kết nối Socket lên Server (TcpClientManager)
+    ├── Utils/               # Chứa các hằng số giao thức (Copy giống hệt bên Server)
+    └── Program.cs           # File chạy chính, gọi FormLogin đầu tiên

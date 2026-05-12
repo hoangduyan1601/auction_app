@@ -1,0 +1,52 @@
+Giai đoạn 1: Thiết kế Kiến trúc & Nền tảng (Đã hoàn thành 90%)
+Đây là nền móng của dự án. Chúng ta đã đi qua gần hết chặng đường này.
+
+Hoàn thành: Phân tích Use Case, chốt luồng nghiệp vụ (Hàng đợi, Đếm ngược).
+
+Hoàn thành: Thiết kế Cơ sở dữ liệu (4 bảng cốt lõi) và cấu hình EF Core.
+
+Hoàn thành: Phác thảo UI/UX (Draw.io).
+
+Việc cần làm nốt: Chạy lệnh Migrations (Add-Migration, Update-Database) trên Visual Studio để khởi tạo bảng thực tế vào PostgreSQL.
+
+Giai đoạn 2: Thiết kế Bộ Giao thức Ứng dụng (Application Protocol)
+Vì chúng ta không dùng HTTP (như RESTful API), hệ thống cần một "từ điển" để Server và Client hiểu nhau qua các luồng byte.
+
+Nhiệm vụ 1: Định nghĩa chuẩn Message. Ví dụ: Dùng chuỗi phân cách | (VD: LOGIN|username|password hoặc BID|roomId|itemId|amount).
+
+Nhiệm vụ 2: Lập danh sách toàn bộ các mã lệnh (Request từ Client lên, và Response/Broadcast từ Server trả về).
+
+Mục tiêu: Có một file tài liệu Protocol.txt làm kim chỉ nam. Khi code, cứ chiếu theo chuẩn này mà phân tích chuỗi (Parse string).
+
+Giai đoạn 3: Xây dựng Trọng tài Hệ thống (TCP Server Core)
+Đây là phần lõi khó nhất, quyết định điểm số của đồ án. Khoan làm UI, hãy tập trung làm Server chạy ngầm trên Console trước.
+
+Nhiệm vụ 1: Viết class TcpServerManager. Mở Port (VD: 8888), dùng TcpListener để liên tục lắng nghe kết nối mới (Vòng lặp while(true)).
+
+Nhiệm vụ 2: Xử lý đa luồng (Multi-threading). Mỗi Client kết nối thành công, đẩy họ ra một Thread hoặc Task riêng để không làm treo Server.
+
+Nhiệm vụ 3: Quản lý danh sách Client đang Online (Dùng Dictionary<string, TcpClient>). Viết hàm Broadcast() để gửi tin nhắn cho tất cả mọi người trong cùng 1 phòng.
+
+Nhiệm vụ 4: Xử lý nghiệp vụ Database (EF Core). Khi nhận lệnh LOGIN, query DB kiểm tra. Khi nhận lệnh BID, dùng cơ chế lock (chống Race Condition) để ghi vào DB.
+
+Nhiệm vụ 5: Viết bộ đếm thời gian động (Timer) cho từng phòng. Cứ mỗi giây trôi qua, gửi Broadcast cập nhật thời gian về cho Client.
+
+Giai đoạn 4: Xây dựng Giao diện (WinForms Client)
+Phần này tốn thời gian căn chỉnh thẩm mỹ, nhưng logic mạng sẽ nhàn hơn Server.
+
+Nhiệm vụ 1: Dựng Layout bằng kéo thả (Toolbox) trong Visual Studio dựa trên bản vẽ Draw.io cho 4 Form chính. Đặt tên biến (Name) chuẩn mực.
+
+Nhiệm vụ 2: Viết class TcpClientManager. Kết nối tới IP/Port của Server. Mở một luồng (Thread) chạy ngầm liên tục để NetworkStream.Read() lắng nghe dữ liệu từ Server dội về.
+
+Nhiệm vụ 3: Xử lý Control.Invoke. Đây là lỗi kinh điển của WinForms. Khi luồng mạng nhận được tin nhắn Broadcast có giá mới, phải dùng Invoke để đẩy dữ liệu đó lên luồng UI (Label, TextBox), nếu không chương trình sẽ crash.
+
+Nhiệm vụ 4: Gắn sự kiện (Click) cho các nút bấm để gửi lệnh TCP tương ứng lên Server.
+
+Giai đoạn 5: Tích hợp, Kiểm thử (Testing) & Đóng gói
+Sự cố mạng thực tế luôn phức tạp hơn lý thuyết.
+
+Nhiệm vụ 1: Mở 3-4 cửa sổ Client cùng lúc. Cho 1 account làm Seller tạo phòng, 3 account làm Bidder thi nhau spam nút "Đặt giá" trong cùng 1 giây xem Server có bị sập hoặc tính sai giá không.
+
+Nhiệm vụ 2: Test ngắt kết nối đột ngột (Tắt ngang app Client). Đảm bảo Server phát hiện ra (SocketException) và dọn dẹp bộ nhớ.
+
+Nhiệm vụ 3: Refactor code, tối ưu hóa câu truy vấn EF Core và viết báo cáo tổng kết chuẩn bị bảo vệ.

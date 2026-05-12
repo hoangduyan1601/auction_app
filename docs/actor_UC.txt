@@ -1,0 +1,43 @@
+================================================================================
+TÀI LIỆU ĐẶC TẢ YÊU CẦU: HỆ THỐNG ĐẤU GIÁ TRỰC TIẾP (LIVE AUCTION)
+Công nghệ: C# .NET, TCP Sockets thuần, WinForms, PostgreSQL, EF Core
+================================================================================
+
+### 1. DANH SÁCH TÁC NHÂN (ACTORS)
+
+1. Người dùng (Client): Tác nhân thao tác trên giao diện WinForms. Bất kỳ tài khoản nào cũng mang vai trò kép: có quyền tạo phòng/đăng bán vật phẩm (Seller) và tham gia đấu giá/mua ngay (Bidder).
+2. Trọng tài Hệ thống (TCP Server): Tác nhân cốt lõi (Console Application) chạy nền 24/7. Chịu trách nhiệm quản lý kết nối Socket đa luồng, quản lý hàng đợi vật phẩm (Queue), duy trì đồng hồ đếm ngược động (Dynamic Timer) và phát sóng dữ liệu (Broadcast).
+3. Cơ sở dữ liệu (PostgreSQL): Tác nhân lưu trữ bền vững. Ghi nhận thông tin tài khoản (kèm SĐT, Họ tên), phòng đấu giá, trạng thái hàng hóa và lưu lại lịch sử đặt giá.
+
+--------------------------------------------------------------------------------
+### 2. DANH SÁCH CA SỬ DỤNG (USE CASES)
+
+(Các chức năng có gắn thẻ [TCP] yêu cầu thiết kế giao thức mạng để truyền tải dữ liệu giữa Client và Server).
+
+NHÓM 1: QUẢN LÝ TÀI KHOẢN VÀ KẾT NỐI (IDENTITY & CONNECTION)
+- UC1.1 Đăng ký & Đăng nhập [TCP]: Xác thực tài khoản với Database. Lưu trạng thái Online của Client vào danh sách quản lý trên RAM của Server.
+- UC1.2 Quản lý ngắt kết nối đột ngột [TCP]: Server tự động bắt lỗi Exception, dọn dẹp tài nguyên (bộ nhớ, luồng TCP) khi Client tắt ngang ứng dụng WinForms hoặc rớt mạng.
+
+NHÓM 2: QUẢN LÝ PHÒNG VÀ HÀNG ĐỢI VẬT PHẨM (ROOM & QUEUE MANAGEMENT)
+- UC2.1 Tạo phòng đấu giá [TCP]: Người dùng tạo phòng mới kèm theo Thời gian bắt đầu (StartTime).
+- UC2.2 Đăng bán vật phẩm [TCP]: Người dùng thêm vật phẩm vào một phòng. Cung cấp các thông số: Tên, Mô tả, Giá khởi điểm, và Giá bán ngay (BuyNowPrice - có thể bỏ trống).
+- UC2.3 Quản lý hàng đợi (Server Queue): Server nạp các vật phẩm của phòng vào một Hàng đợi. Việc đấu giá diễn ra TUẦN TỰ. Vật phẩm đang bán phải chốt xong thì vật phẩm tiếp theo trong hàng đợi mới được đưa lên sàn.
+
+NHÓM 3: TƯƠNG TÁC ĐẤU GIÁ (REAL-TIME BIDDING INTERACTION)
+- UC3.1 Tham gia phòng (Join Room) [TCP]: Người dùng chọn phòng để vào đấu giá. 
+  * Ràng buộc: Mỗi người chỉ được tham gia 1 phòng tại 1 thời điểm. Server sẽ tự động ngắt kết nối khỏi phòng cũ nếu người dùng cố truy cập phòng mới.
+- UC3.2 Đặt giá (Place Bid) [TCP]: Người dùng nhập mức giá muốn mua.
+  * Ràng buộc: Giá đặt >= Giá hiện tại + 100.000 VNĐ. (Server dùng Lock để tránh xung đột dữ liệu - Race Condition).
+- UC3.3 Mua ngay (Buy It Now) [TCP]: Nếu vật phẩm có cấu hình [Giá bán ngay], người dùng có thể bấm nút mua đứt.
+  * Xử lý: Server bỏ qua mọi quy trình đấu giá, lập tức chốt phiên cho người bấm nút, và tự động chuyển sang bán vật phẩm tiếp theo.
+- UC3.4 Phát sóng dữ liệu (Broadcast) [TCP]: Mọi biến động (có người đặt giá mới, có người mua ngay) đều được Server gửi lập tức đến tất cả Client đang ở trong phòng đó để cập nhật giao diện (Control.Invoke) realtime.
+
+NHÓM 4: LOGIC THỜI GIAN VÀ CHỐT PHIÊN (DYNAMIC TIMER & CLOSING LOGIC)
+Được quản lý hoàn toàn tự động bởi Server cho từng vật phẩm đang trên sàn:
+- UC4.1 Bộ đếm 3 phút: Ngay khi vật phẩm lên sàn hoặc có một lệnh [Đặt giá] hợp lệ mới, Server khởi động/reset đồng hồ đếm ngược 3 phút.
+- UC4.2 Cảnh báo chốt đơn (Going once...): 
+  * Nếu hết 3 phút mà không ai trả cao hơn, Server Broadcast thông báo cảnh báo lần 1.
+  * Đợi 30 giây -> Broadcast thông báo lần 2.
+  * Đợi thêm 30 giây -> Broadcast thông báo lần 3.
+- UC4.3 Hủy cảnh báo: Nếu trong 30 giây cảnh báo có lệnh [Đặt giá] hợp lệ mới, Server HỦY quy trình cảnh báo, đưa đồng hồ trở lại trạng thái đếm ngược 3 phút từ đầu (UC4.1).
+- UC4.4 Chốt phiên tự động: Sau cảnh báo lần 3 (tổng 4 phút), Server chốt vật phẩm, ghi nhận ID người thắng vào Database, Broadcast kết quả (kèm thông tin liên hệ của các bên) và tự động lấy vật phẩm tiếp theo trong Queue ra bán.

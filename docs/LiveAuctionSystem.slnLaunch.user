@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "AuctionClient\\AuctionClient.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+================================================================================
+TÀI LIỆU THIẾT KẾ CƠ SỞ DỮ LIỆU: HỆ THỐNG ĐẤU GIÁ TRỰC TIẾP (LIVE AUCTION)
+DBMS: PostgreSQL | ORM: Entity Framework Core (Code-First)
+================================================================================
+
+### 1. BẢNG USERS (Người dùng)
+- Id (Khóa chính, Integer tự tăng)
+- Username (String, Bắt buộc, Unique)
+- Password (String, Bắt buộc)
+- FullName (String, Bắt buộc) - Hiển thị trên biên bản đấu giá.
+- PhoneNumber (String, Bắt buộc) - Thông tin để liên hệ sau khi chốt phiên.
+- CreatedAt (DateTime) - Thời gian đăng ký tài khoản.
+
+### 2. BẢNG ROOMS (Phòng đấu giá)
+- Id (Khóa chính, Integer tự tăng)
+- Name (String, Bắt buộc) - Tên phòng (VD: Phòng thanh lý đồ điện tử).
+- CreatorId (Khóa ngoại -> Users.Id) - ID người khởi tạo phòng.
+- StartTime (DateTime) - Thời gian bắt đầu mở phòng. Server dựa vào mốc này để cho phép bắt đầu đấu giá.
+- Status (Integer) - Trạng thái hoạt động: 0 = Pending (Chưa đến giờ), 1 = Active (Đang hoạt động), 2 = Closed (Đã đóng).
+- CreatedAt (DateTime) - Thời gian tạo phòng.
+
+### 3. BẢNG ITEMS (Vật phẩm & Hàng đợi) - [BẢNG TRUNG TÂM]
+- Id (Khóa chính, Integer tự tăng)
+- RoomId (Khóa ngoại -> Rooms.Id) - Vật phẩm thuộc phòng nào.
+- SellerId (Khóa ngoại -> Users.Id) - ID Người bán (Dùng để check chặn tự đặt giá).
+- Name (String, Bắt buộc) - Tên vật phẩm.
+- Description (Text) - Mô tả chi tiết tình trạng vật phẩm.
+- ImageUrl (String) - Đường dẫn ảnh (Upload qua Cloudinary API và lưu link tại đây).
+- StartingPrice (Decimal) - Giá khởi điểm ban đầu.
+- BuyNowPrice (Decimal, Nullable) - Giá mua ngay (Có thể Null nếu không bán đứt).
+- CurrentPrice (Decimal) - Giá cao nhất hiện tại (Lưu trực tiếp để Server truy vấn nhanh khi Broadcast).
+- WinnerId (Khóa ngoại -> Users.Id, Nullable) - ID Người thắng cuộc (Ban đầu là Null).
+- Status (Integer) - Trạng thái hàng đợi: 0 = Pending (Đang đợi), 1 = Active (Đang lên sàn), 2 = Sold (Đã bán), 3 = Unsold (Ế/Bị hủy).
+- QueueOrder (Integer) - Số thứ tự lên sàn trong phòng. Số càng nhỏ càng lên sàn trước.
+
+### 4. BẢNG BIDS (Lịch sử đặt giá)
+- Id (Khóa chính, Integer tự tăng)
+- ItemId (Khóa ngoại -> Items.Id) - ID Vật phẩm được đặt giá.
+- UserId (Khóa ngoại -> Users.Id) - ID Người đặt giá.
+- Amount (Decimal) - Mức giá đã đặt (Bắt buộc >= CurrentPrice + 100.000đ).
+- Timestamp (DateTime) - Thời gian gửi lệnh đến Server (Lưu chính xác tới mili-giây để phân định nếu có Race Condition).
+
+--------------------------------------------------------------------------------
+### QUY TẮC LIÊN KẾT (RELATIONSHIPS & CONSTRAINTS)
+- Một User có thể tạo nhiều Rooms (1-n).
+- Một Room có thể chứa nhiều Items theo hàng đợi (1-n).
+- Một User có thể là Seller của nhiều Items (1-n).
+- Một User có thể là Winner của nhiều Items (1-n).
+- Một Item có thể có nhiều Bids (1-n).
+- LƯU Ý KHI CODE EF CORE: Khi cấu hình quan hệ giữa User và Item (với 2 khóa ngoại là SellerId và WinnerId), bắt buộc phải set `.OnDelete(DeleteBehavior.Restrict)` trong hàm OnModelCreating để tránh lỗi Multiple Cascade Paths (Xóa vòng lặp) của SQL.

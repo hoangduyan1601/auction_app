@@ -1,0 +1,30 @@
+1. Môi trường phát triển (IDE)
+Visual Studio: Khuyến nghị sử dụng phiên bản 2022 (bản Community miễn phí là đủ) để có trải nghiệm tốt nhất và hỗ trợ các phiên bản .NET mới.
+
+Nền tảng: .NET (C#).
+
+2. Giao thức Mạng cốt lõi (Network Protocol)
+Công nghệ: Raw Sockets TCP/IP (Sử dụng namespace System.Net.Sockets).
+
+Đặc điểm: Không dùng framework bậc cao. Chúng ta sẽ tự quản lý luồng kết nối (NetworkStream), tự định nghĩa các chuỗi tin nhắn (Messages) và tự xử lý đa luồng (Multi-threading) để trao đổi dữ liệu.
+
+3. Thành phần Backend (Server)
+Loại dự án: C# Console Application.
+
+Vai trò: Trái tim của hệ thống. Chịu trách nhiệm mở Port lắng nghe kết nối, xác thực tính hợp lệ của các lượt đặt giá, quản lý thời gian, và đặc biệt là "phát sóng" (Broadcast) mức giá mới đến tất cả mọi người trong phòng.
+
+4. Thành phần Frontend (Client)
+Loại dự án: C# Windows Forms Application (WinForms).
+
+Vai trò: Giao diện tương tác cho người dùng.
+
+Kỹ thuật quan trọng: Sử dụng hàm Control.Invoke để đẩy dữ liệu mạng chạy ngầm lên luồng giao diện chính (UI Thread) một cách an toàn.
+
+5. Cơ sở dữ liệu & Tương tác dữ liệu (Database & ORM)
+Hệ quản trị CSDL: PostgreSQL.
+
+Công cụ tương tác (ORM): Entity Framework Core (EF Core) triển khai theo mô hình Code-First.
+
+Thư viện (NuGet Package) cần cài đặt: Npgsql.EntityFrameworkCore.PostgreSQL.
+
+Vai trò: Lưu trữ bền vững thông tin tài khoản (Users), sản phẩm (Auctions) và lịch sử đặt giá (Bids), đồng thời tận dụng khả năng xử lý đồng thời cực tốt của PostgreSQL.

@@ -1,0 +1,490 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formliveroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formliveroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\models\\item.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\models\\bid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\models\\bid.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\models\\auctiondbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\models\\auctiondbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\actor_UC.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|solutionrelative:actor_UC.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kientruchethong.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|solutionrelative:kientruchethong.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\giaithichmanguon.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|solutionrelative:giaithichmanguon.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A4DD0D91-BFB6-60CB-5A2D-A0DAAB13726B}|UIDesign{A4DD0D91-BFB6-60CB-5A2D-A0DAAB13726B}|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kehoach.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A4DD0D91-BFB6-60CB-5A2D-A0DAAB13726B}|UIDesign{A4DD0D91-BFB6-60CB-5A2D-A0DAAB13726B}|solutionrelative:kehoach.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\database.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|Requirements{D5DF175A-70C6-830F-AEB8-D1143C81ACB0}|solutionrelative:database.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\network\\tcpservermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\network\\tcpservermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\utils\\protocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\utils\\protocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\models\\room.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\auctionclient\\forms\\formliveroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formliveroom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\auctionclient\\forms\\formdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formdashboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\auctionclient\\forms\\formroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formroommanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\auctionclient\\forms\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formlogin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\network\\tcpclientmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\network\\tcpclientmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formroommanager.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formroommanager.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\forms\\formdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\forms\\formdashboard.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\migrations\\20260422073932_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\migrations\\20260422073932_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\auctionclient\\utils\\protocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9E5BBBD5-98FD-4ED1-9C6E-3D474AF0B72A}|AuctionClient\\AuctionClient.csproj|solutionrelative:auctionclient\\utils\\protocol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|d:\\study\\btl\\year4\\seme2\\ltm\\code\\main\\daugiaapp\\daugiaapp\\auctionserver.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{084281E2-B690-2034-75FF-C7D2C3FCA6F0}|DauGiaApp\\AuctionServer.csproj|solutionrelative:daugiaapp\\auctionserver.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\LiveAuctionSystem\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:LiveAuctionSystem\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 274,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "kientruchethong.txt",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kientruchethong.txt",
+              "RelativeDocumentMoniker": "kientruchethong.txt",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kientruchethong.txt",
+              "RelativeToolTip": "kientruchethong.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-20T06:53:25.34Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Program.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Program.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Program.cs",
+              "RelativeToolTip": "AuctionClient\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:29:35.155Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuctionDbContext.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\AuctionDbContext.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Models\\AuctionDbContext.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\AuctionDbContext.cs",
+              "RelativeToolTip": "DauGiaApp\\Models\\AuctionDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:21:41.545Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Bid.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Bid.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Models\\Bid.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Bid.cs",
+              "RelativeToolTip": "DauGiaApp\\Models\\Bid.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:21:23.792Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Item.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Item.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Models\\Item.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Item.cs",
+              "RelativeToolTip": "DauGiaApp\\Models\\Item.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:21:08.839Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "giaithichmanguon.txt",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\giaithichmanguon.txt",
+              "RelativeDocumentMoniker": "giaithichmanguon.txt",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\giaithichmanguon.txt",
+              "RelativeToolTip": "giaithichmanguon.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-22T07:16:05.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FormLiveRoom.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLiveRoom.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormLiveRoom.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLiveRoom.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormLiveRoom.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAADwvyUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:29:48.729Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "actor_UC.txt",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\actor_UC.txt",
+              "RelativeDocumentMoniker": "actor_UC.txt",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\actor_UC.txt",
+              "RelativeToolTip": "actor_UC.txt",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACoAAADlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-20T07:06:51.666Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "database.txt",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\database.txt",
+              "RelativeDocumentMoniker": "database.txt",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\database.txt",
+              "RelativeToolTip": "database.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-20T07:33:53.366Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "TcpServerManager.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Network\\TcpServerManager.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Network\\TcpServerManager.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Network\\TcpServerManager.cs",
+              "RelativeToolTip": "DauGiaApp\\Network\\TcpServerManager.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T08:08:01.278Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "kehoach.txt",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kehoach.txt",
+              "RelativeDocumentMoniker": "kehoach.txt",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\kehoach.txt",
+              "RelativeToolTip": "kehoach.txt",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAADMAAABkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2026-04-22T07:07:37.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Program.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Program.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Program.cs",
+              "RelativeToolTip": "DauGiaApp\\Program.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAkwC0AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T06:50:27.52Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Room.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Room.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Models\\Room.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\Room.cs",
+              "RelativeToolTip": "DauGiaApp\\Models\\Room.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAzwBgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:20:46.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Protocol.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Utils\\Protocol.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Utils\\Protocol.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Utils\\Protocol.cs",
+              "RelativeToolTip": "DauGiaApp\\Utils\\Protocol.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T08:02:26.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "FormLogin.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLogin.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormLogin.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLogin.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormLogin.cs",
+              "ViewState": "AgIAAHQAAAAAAAAAAAAowH8AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:03:20.388Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "FormLiveRoom.cs [Design]",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLiveRoom.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormLiveRoom.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLiveRoom.cs [Design]",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormLiveRoom.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:13:58.763Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "FormDashboard.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormDashboard.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormDashboard.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAUwGkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:11:54.984Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "FormDashboard.cs [Design]",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormDashboard.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.cs [Design]",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormDashboard.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:17:11.914Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FormRoomManager.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormRoomManager.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormRoomManager.cs",
+              "ViewState": "AgIAADEAAAAAAAAAAAAIwH4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:21:14.713Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "FormRoomManager.cs [Design]",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormRoomManager.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.cs [Design]",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormRoomManager.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:13:38.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "FormLogin.cs [Design]",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLogin.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormLogin.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormLogin.cs [Design]",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormLogin.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:00:37.414Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "FormRoomManager.Designer.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.Designer.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormRoomManager.Designer.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormRoomManager.Designer.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormRoomManager.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:22:54.336Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TcpClientManager.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Network\\TcpClientManager.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Network\\TcpClientManager.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Network\\TcpClientManager.cs",
+              "RelativeToolTip": "AuctionClient\\Network\\TcpClientManager.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:26:23.279Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "FormDashboard.Designer.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.Designer.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Forms\\FormDashboard.Designer.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Forms\\FormDashboard.Designer.cs",
+              "RelativeToolTip": "AuctionClient\\Forms\\FormDashboard.Designer.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAA9wFcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-24T07:15:59.687Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "20260422073932_InitialCreate.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Migrations\\20260422073932_InitialCreate.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Migrations\\20260422073932_InitialCreate.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Migrations\\20260422073932_InitialCreate.cs",
+              "RelativeToolTip": "DauGiaApp\\Migrations\\20260422073932_InitialCreate.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:39:33.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\User.cs",
+              "RelativeDocumentMoniker": "DauGiaApp\\Models\\User.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\Models\\User.cs",
+              "RelativeToolTip": "DauGiaApp\\Models\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T07:19:03.584Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Protocol.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Utils\\Protocol.cs",
+              "RelativeDocumentMoniker": "AuctionClient\\Utils\\Protocol.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\AuctionClient\\Utils\\Protocol.cs",
+              "RelativeToolTip": "AuctionClient\\Utils\\Protocol.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAiwBgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-22T15:38:23.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "AuctionServer.csproj",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\AuctionServer.csproj",
+              "RelativeDocumentMoniker": "DauGiaApp\\AuctionServer.csproj",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\DauGiaApp\\AuctionServer.csproj",
+              "RelativeToolTip": "DauGiaApp\\AuctionServer.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-22T07:11:12.164Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\LiveAuctionSystem\\Program.cs",
+              "RelativeDocumentMoniker": "LiveAuctionSystem\\Program.cs",
+              "ToolTip": "D:\\Study\\BTL\\Year4\\seme2\\LTM\\code\\main\\DauGiaApp\\LiveAuctionSystem\\Program.cs",
+              "RelativeToolTip": "LiveAuctionSystem\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-20T11:26:59.126Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
