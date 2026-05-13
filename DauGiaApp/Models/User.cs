@@ -1,18 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Text;
-using System.ComponentModel.DataAnnotations;
 
 namespace AuctionServer.Models
 {
     public class User
     {
-        [Key]
         public int Id { get; set; }
-        [Required] public string Username { get; set; }
-        [Required] public string Password { get; set; }
-        [Required] public string FullName { get; set; }
-        [Required] public string PhoneNumber { get; set; }
+        public string Username { get; set; }
+        public string Password { get; set; }
+        public string FullName { get; set; }
+        public string PhoneNumber { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public virtual ICollection<Room> CreatedRooms { get; set; }

@@ -20,11 +20,9 @@ Vai trò: Giao diện tương tác cho người dùng.
 
 Kỹ thuật quan trọng: Sử dụng hàm Control.Invoke để đẩy dữ liệu mạng chạy ngầm lên luồng giao diện chính (UI Thread) một cách an toàn.
 
-5. Cơ sở dữ liệu & Tương tác dữ liệu (Database & ORM)
-Hệ quản trị CSDL: PostgreSQL.
+5. Cơ sở dữ liệu & Tương tác dữ liệu (In-Memory Storage)
+Kiến trúc: Lưu trữ dữ liệu trực tiếp trên bộ nhớ RAM (In-Memory).
 
-Công cụ tương tác (ORM): Entity Framework Core (EF Core) triển khai theo mô hình Code-First.
+Công cụ tương tác: Các cấu trúc dữ liệu cơ bản của C# như `List<T>`, `ConcurrentDictionary` kết hợp với cơ chế đồng bộ `lock`.
 
-Thư viện (NuGet Package) cần cài đặt: Npgsql.EntityFrameworkCore.PostgreSQL.
-
-Vai trò: Lưu trữ bền vững thông tin tài khoản (Users), sản phẩm (Auctions) và lịch sử đặt giá (Bids), đồng thời tận dụng khả năng xử lý đồng thời cực tốt của PostgreSQL.
+Vai trò: Lưu trữ tạm thời thông tin tài khoản (Users), phòng đấu giá (Rooms), sản phẩm (Items) và lịch sử đặt giá (Bids). Đảm bảo tốc độ truy xuất cực nhanh và không yêu cầu cài đặt phần mềm bên thứ 3. Tuy nhiên, dữ liệu sẽ bị mất đi mỗi khi khởi động lại hệ thống (phù hợp cho mục đích đồ án/demo).

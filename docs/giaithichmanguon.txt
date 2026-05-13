@@ -1,18 +1,75 @@
-LiveAuctionSystem (Solution)
-│
-├── AuctionServer (Project - Console App)
-│   ├── Models/              # Chứa các Class Database (User, Room, Item, Bid, DbContext)
-│   ├── Network/             # Chứa code xử lý Socket (TcpServerManager, ClientHandler)
-│   ├── Utils/               # Chứa các hằng số giao thức (Protocol) và hàm dùng chung
-│   ├── Migrations/          # (Sẽ tự động sinh ra khi chạy EF Core)
-│   └── Program.cs           # File chạy chính, khởi động Server
-│
-└── AuctionClient (Project - WinForms App)
-    ├── Forms/               # Chứa toàn bộ các giao diện UI (.cs và .Designer.cs)
-    │   ├── FormLogin.cs
-    │   ├── FormDashboard.cs
-    │   ├── FormRoomManager.cs
-    │   └── FormLiveRoom.cs
-    ├── Network/             # Chứa code kết nối Socket lên Server (TcpClientManager)
-    ├── Utils/               # Chứa các hằng số giao thức (Copy giống hệt bên Server)
-    └── Program.cs           # File chạy chính, gọi FormLogin đầu tiên
+GIẢI THÍCH MÃ NGUỒN HỆ THỐNG ĐẤU GIÁ TRỰC TIẾP (LIVE AUCTION SYSTEM)
+
+1. TỔNG QUAN KIẾN TRÚC
+Hệ thống được xây dựng theo mô hình Client-Server sử dụng giao thức TCP Sockets thuần (.NET System.Net.Sockets). 
+- Server: Console Application xử lý đa luồng, quản lý trạng thái đấu giá thời gian thực.
+- Client: Windows Forms Application cung cấp giao diện tương tác người dùng.
+- Giao tiếp: Thông điệp dạng chuỗi (String-based) phân tách bằng ký tự '|' (Protocol).
+
+2. CHI TIẾT PHẦN MÁY CHỦ (SERVER - DauGiaApp)
+- TcpServerManager.cs: 
+  + Lắng nghe kết nối tại cổng 8888.
+  + Quản lý danh sách Client đang kết nối (`_allClients`) và phân chia theo phòng (`_roomClients`).
+  + Chạy một luồng chạy ngầm (`StartAuctionTimer`) để điều phối toàn bộ tiến trình đấu giá: đếm ngược thời gian, tự động chuyển vật phẩm tiếp theo trong hàng đợi, và chốt người thắng cuộc.
+- ClientHandler.cs:
+  + Mỗi Client khi kết nối sẽ được phục vụ bởi một luồng riêng.
+  + Đọc dữ liệu từ Stream, phân tích lệnh (LOGIN, BID, CREATE_ROOM...) và gọi logic tương ứng.
+  + Tương tác với lớp `DataStorage` để cập nhật dữ liệu.
+- DataStorage.cs & AppDbContext.cs:
+  + Sử dụng Entity Framework Core để quản lý Cơ sở dữ liệu (PostgreSQL).
+  + Có cơ chế Fallback: Nếu không kết nối được PostgreSQL, hệ thống tự động chuyển sang chế độ In-Memory (lưu trữ tạm thời trong RAM) để đảm bảo không bị gián đoạn khi demo.
+- Logic đấu giá:
+  + Khi vật phẩm "Lên sàn", Server bắt đầu đếm ngược (mặc định 60s để test).
+  + Nếu có người đặt giá mới (BID), Timer sẽ được Reset lại (ví dụ về 10s) để tạo cơ hội cạnh tranh.
+  + Khi Timer về 0, Server gửi 3 lần cảnh báo (Warning 1, 2, 3) trước khi chốt phiên (SOLD).
+
+3. CHI TIẾT PHẦN KHÁCH HÀNG (CLIENT - AuctionClient)
+- TcpClientManager.cs:
+  + Được thiết kế theo Pattern Singleton (duy nhất một đối tượng kết nối xuyên suốt ứng dụng).
+  + Chạy một Task lắng nghe phản hồi từ Server liên tục.
+  + Sử dụng C# Events (Action<string[]>) để thông báo cho các Form (UI) cập nhật dữ liệu mà không gây treo giao diện (Thread-safe).
+- Các giao diện chính:
+  + FormLogin/Register: Xác thực người dùng qua Socket.
+  + FormDashboard: Hiển thị danh sách các phòng đấu giá hiện có, cho phép làm mới (Refresh) và tham gia phòng.
+  + FormRoomManager: Cho phép người dùng tạo phòng mới và đăng ký danh sách vật phẩm đấu giá.
+  + FormLiveRoom (Quan trọng nhất): 
+    * Hiển thị thông tin vật phẩm đang đấu giá thời gian thực.
+    * Hiển thị hàng đợi vật phẩm (Queue) và lịch sử đặt giá (Bid History).
+    * Cơ chế đặt giá nhanh (+100k, +500k, +1M) và tính năng "Mua ngay" (Buy Now).
+    * Tự động vô hiệu hóa nút đặt giá nếu người dùng chính là người bán vật phẩm đó.
+
+4. BỘ GIAO THỨC TRUYỀN TIN (Protocol.cs)
+Giao thức quy định các mã lệnh để Client và Server hiểu nhau:
+- Nhóm yêu cầu (Client -> Server): LOGIN, REGISTER, JOIN_ROOM, BID, BUY_NOW...
+- Nhóm phản hồi (Server -> Client): RES_LOGIN, RES_ROOMS, RES_ITEM_INFO...
+- Nhóm phát sóng (Broadcast - Server -> All Clients in Room): BRC_NEW_BID, BRC_TIMER, BRC_SOLD...
+
+5. ĐIỂM NỔI BẬT VỀ KỸ THUẬT
+- Xử lý đồng thời (Concurrency): Sử dụng `lock` và `ConcurrentDictionary` để tránh xung đột dữ liệu khi nhiều người cùng đặt giá tại một thời điểm (Milisecond accuracy).
+- Đếm ngược động (Dynamic Timer): Thời gian đấu giá linh hoạt, tự gia hạn khi có cạnh tranh cao.
+- Trải nghiệm người dùng (UX): Cập nhật UI mượt mà qua `Control.Invoke` khi nhận dữ liệu từ luồng mạng.
+
+6. CẤU TRÚC THƯ MỤC DỰ ÁN
+Dự án được phân chia thành các Project rõ rệt để dễ quản lý và bảo trì:
+
+A. Thư mục AuctionClient (Phía người dùng):
+- /Forms: Chứa các giao diện WinForms (Login, Dashboard, LiveRoom...).
+- /Network: Chứa `TcpClientManager` xử lý kết nối và nhận dữ liệu từ Server.
+- /Utils: Chứa `Protocol.cs` định nghĩa các mã lệnh giao tiếp.
+- /obj & /bin: Thư mục chứa tệp biên dịch (có thể bỏ qua khi xem mã nguồn).
+
+B. Thư mục DauGiaApp (Phía Máy chủ - AuctionServer):
+- /Models: 
+    + `AppDbContext.cs`: Cấu hình Entity Framework và kết nối PostgreSQL.
+    + `DataStorage.cs`: Lớp trung gian xử lý dữ liệu (hỗ trợ cả DB và In-Memory).
+    + `User.cs`, `Room.cs`, `Item.cs`, `Bid.cs`: Các lớp thực thể (Entities) ánh xạ vào Database.
+- /Network:
+    + `TcpServerManager.cs`: Quản lý Socket Listener và điều phối Timer đấu giá.
+    + `ClientHandler.cs`: Xử lý logic riêng biệt cho từng Client.
+- /Utils: Chứa `Protocol.cs` (Đồng bộ với Client).
+
+C. Thư mục AuctionTests (Kiểm thử):
+- Chứa các kịch bản kiểm thử tự động (Unit Test & Integration Test) để đảm bảo logic đấu giá và kết nối Socket hoạt động đúng mà không cần chạy giao diện.
+
+D. Thư mục docs (Tài liệu):
+- Chứa các tệp hướng dẫn sử dụng, phân tích yêu cầu, thiết kế cơ sở dữ liệu và các hình ảnh mô tả hệ thống.

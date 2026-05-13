@@ -11,5 +11,6 @@
     <File Path="kehoach.txt" />
   </Folder>
   <Project Path="AuctionClient/AuctionClient.csproj" Id="9e5bbbd5-98fd-4ed1-9c6e-3d474af0b72a" />
+  <Project Path="AuctionTests/AuctionTests.csproj" />
   <Project Path="DauGiaApp/AuctionServer.csproj" />
 </Solution>

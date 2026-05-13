@@ -145,7 +145,7 @@ namespace AuctionServer.Network
 
         public void ResetTimer(int roomId)
         {
-            _roomTimers[roomId] = 180; // Reset to 3 minutes
+            _roomTimers[roomId] = 10; // Reset về 10 giây khi có người đặt giá mới
             _roomWarnings[roomId] = 0;
         }
 
@@ -161,101 +161,98 @@ namespace AuctionServer.Network
             {
                 try
                 {
-                    using (var db = new AuctionDbContext())
+                    var activeRooms = DataStorage.Rooms.Where(r => r.Status == 1 || r.Status == 0).ToList();
+
+                    foreach (var room in activeRooms)
                     {
-                        var activeRooms = db.Rooms.Where(r => r.Status == 1 || r.Status == 0).ToList();
-
-                        foreach (var room in activeRooms)
+                        // Nếu phòng đang Pending (Status 0) nhưng đã đến giờ StartTime -> Chuyển sang Active
+                        if (room.Status == 0 && DateTime.Now >= room.StartTime)
                         {
-                            // Nếu phòng đang Pending (Status 0) nhưng đã đến giờ StartTime -> Chuyển sang Active
-                            if (room.Status == 0 && DateTime.Now >= room.StartTime)
+                            room.Status = 1;
+                            DataStorage.UpdateRoom(room);
+                            Console.WriteLine($"Room {room.Id} is now ACTIVE (Local Time Check).");
+                            BroadcastAllRooms();
+                        }
+
+                        if (room.Status != 1) continue;
+
+                        var activeItem = DataStorage.Items.FirstOrDefault(i => i.RoomId == room.Id && i.Status == 1);
+                        
+                        if (activeItem == null)
+                        {
+                            // Tìm vật phẩm tiếp theo trong hàng đợi
+                            var nextItem = DataStorage.Items
+                                .Where(i => i.RoomId == room.Id && i.Status == 0)
+                                .OrderBy(i => i.QueueOrder)
+                                .FirstOrDefault();
+
+                            if (nextItem != null)
                             {
-                                room.Status = 1;
-                                db.SaveChanges();
-                                Console.WriteLine($"Room {room.Id} is now ACTIVE (Local Time Check).");
-                                BroadcastAllRooms();
-                            }
-
-                            if (room.Status != 1) continue;
-
-                            var activeItem = db.Items.FirstOrDefault(i => i.RoomId == room.Id && i.Status == 1);
-                            
-                            if (activeItem == null)
-                            {
-                                // Tìm vật phẩm tiếp theo trong hàng đợi
-                                var nextItem = db.Items
-                                    .Where(i => i.RoomId == room.Id && i.Status == 0)
-                                    .OrderBy(i => i.QueueOrder)
-                                    .FirstOrDefault();
-
-                                if (nextItem != null)
-                                {
-                                    nextItem.Status = 1; // Lên sàn
-                                    db.SaveChanges();
-                                    
-                                    _roomTimers[room.Id] = 180; // 3 phút
-                                    _roomWarnings[room.Id] = 0;
-
-                                    var seller = db.Users.Find(nextItem.SellerId);
-                                    // Định dạng: RES_ITEM_INFO|roomId|itemId|name|price|seller|buyNow|description
-                                    string itemInfo = $"{Protocol.RES_ITEM_INFO}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{nextItem.Id}{Protocol.SEPARATOR}{nextItem.Name}{Protocol.SEPARATOR}{nextItem.CurrentPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}{Protocol.SEPARATOR}{seller?.FullName}{Protocol.SEPARATOR}{(nextItem.BuyNowPrice?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")}{Protocol.SEPARATOR}{nextItem.Description}";
-                                    BroadcastToRoom(room.Id, itemInfo);
-                                    Console.WriteLine($"Room {room.Id}: Item {nextItem.Id} is now UP FOR AUCTION.");
-                                }
-                                else
-                                {
-                                    // Hết hàng trong phòng -> Đóng phòng
-                                    room.Status = 2; // Closed
-                                    db.SaveChanges();
-                                    BroadcastToRoom(room.Id, $"{Protocol.ERROR}{Protocol.SEPARATOR}Phòng đã kết thúc do hết vật phẩm.");
-                                    Console.WriteLine($"Room {room.Id} is now CLOSED (Empty Queue).");
-                                    BroadcastAllRooms();
-                                }
-                                continue;
-                            }
-
-                            // Xử lý đếm ngược cho Active Item
-                            int timeLeft = _roomTimers.GetOrAdd(room.Id, 180);
-                            int warningLevel = _roomWarnings.GetOrAdd(room.Id, 0);
-
-                            if (timeLeft > 0)
-                            {
-                                timeLeft--;
-                                _roomTimers[room.Id] = timeLeft;
+                                nextItem.Status = 1; // Lên sàn
+                                DataStorage.UpdateItem(nextItem);
                                 
-                                // Broadcast timer mỗi giây
-                                string timerMsg = $"{Protocol.BRC_TIMER}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{timeLeft}";
-                                BroadcastToRoom(room.Id, timerMsg);
+                                _roomTimers[room.Id] = 60; // Đã giảm xuống 10 giây để test nhanh
+                                _roomWarnings[room.Id] = 0;
+
+                                var seller = DataStorage.GetUser(nextItem.SellerId);
+                                // Định dạng: RES_ITEM_INFO|roomId|itemId|name|price|seller|buyNow|description
+                                string itemInfo = $"{Protocol.RES_ITEM_INFO}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{nextItem.Id}{Protocol.SEPARATOR}{nextItem.Name}{Protocol.SEPARATOR}{nextItem.CurrentPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}{Protocol.SEPARATOR}{seller?.FullName}{Protocol.SEPARATOR}{(nextItem.BuyNowPrice?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")}{Protocol.SEPARATOR}{nextItem.Description}";
+                                BroadcastToRoom(room.Id, itemInfo);
+                                Console.WriteLine($"Room {room.Id}: Item {nextItem.Id} is now UP FOR AUCTION.");
                             }
                             else
                             {
-                                // Hết thời gian chặng hiện tại -> Xử lý warning hoặc chốt
-                                warningLevel++;
-                                _roomWarnings[room.Id] = warningLevel;
+                                // Hết hàng trong phòng -> Đóng phòng
+                                room.Status = 2; // Closed
+                                DataStorage.UpdateRoom(room);
+                                BroadcastToRoom(room.Id, $"{Protocol.ERROR}{Protocol.SEPARATOR}Phòng đã kết thúc do hết vật phẩm.");
+                                Console.WriteLine($"Room {room.Id} is now CLOSED (Empty Queue).");
+                                BroadcastAllRooms();
+                            }
+                            continue;
+                        }
 
-                                if (warningLevel <= 3)
-                                {
-                                    // Gửi cảnh báo: BRC_WARNING|roomId|level|text
-                                    string warnMsg = $"{Protocol.BRC_WARNING}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{warningLevel}{Protocol.SEPARATOR}{(warningLevel == 1 ? "Lần thứ nhất!" : warningLevel == 2 ? "Lần thứ hai!" : "Lần cuối cùng!!!")}";
-                                    BroadcastToRoom(room.Id, warnMsg);
-                                    
-                                    _roomTimers[room.Id] = 30; // Đợi 30s cho mỗi lần cảnh báo
-                                    Console.WriteLine($"Room {room.Id}: Warning {warningLevel}");
-                                }
-                                else
-                                {
-                                    // Chốt phiên (Sold/Unsold)
-                                    activeItem.Status = activeItem.WinnerId != null ? 2 : 3; // 2: Sold, 3: Unsold
-                                    db.SaveChanges();
+                        // Xử lý đếm ngược cho Active Item
+                        int timeLeft = _roomTimers.GetOrAdd(room.Id, 10);
+                        int warningLevel = _roomWarnings.GetOrAdd(room.Id, 0);
 
-                                    // BRC_SOLD|roomId|itemId|winnerId|price
-                                    string resultMsg = $"{Protocol.BRC_SOLD}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{activeItem.Id}{Protocol.SEPARATOR}{(activeItem.WinnerId?.ToString() ?? "None")}{Protocol.SEPARATOR}{activeItem.CurrentPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
-                                    BroadcastToRoom(room.Id, resultMsg);
-                                    Console.WriteLine($"Room {room.Id}: Item {activeItem.Id} SOLD to User {activeItem.WinnerId}");
+                        if (timeLeft > 0)
+                        {
+                            timeLeft--;
+                            _roomTimers[room.Id] = timeLeft;
+                            
+                            // Broadcast timer mỗi giây
+                            string timerMsg = $"{Protocol.BRC_TIMER}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{timeLeft}";
+                            BroadcastToRoom(room.Id, timerMsg);
+                        }
+                        else
+                        {
+                            // Hết thời gian chặng hiện tại -> Xử lý warning hoặc chốt
+                            warningLevel++;
+                            _roomWarnings[room.Id] = warningLevel;
 
-                                    _roomTimers[room.Id] = 0; // Trigger tìm item tiếp theo ở vòng lặp sau
-                                    _roomWarnings[room.Id] = 0;
-                                }
+                            if (warningLevel <= 3)
+                            {
+                                // Gửi cảnh báo: BRC_WARNING|roomId|level|text
+                                string warnMsg = $"{Protocol.BRC_WARNING}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{warningLevel}{Protocol.SEPARATOR}{(warningLevel == 1 ? "Lần thứ nhất!" : warningLevel == 2 ? "Lần thứ hai!" : "Lần cuối cùng!!!")}";
+                                BroadcastToRoom(room.Id, warnMsg);
+                                
+                                _roomTimers[room.Id] = 10; // Đợi 10s cho mỗi lần cảnh báo để test nhanh
+                                Console.WriteLine($"Room {room.Id}: Warning {warningLevel}");
+                            }
+                            else
+                            {
+                                // Chốt phiên (Sold/Unsold)
+                                activeItem.Status = activeItem.WinnerId != null ? 2 : 3; // 2: Sold, 3: Unsold
+                                DataStorage.UpdateItem(activeItem);
+
+                                // BRC_SOLD|roomId|itemId|winnerId|price
+                                string resultMsg = $"{Protocol.BRC_SOLD}{Protocol.SEPARATOR}{room.Id}{Protocol.SEPARATOR}{activeItem.Id}{Protocol.SEPARATOR}{(activeItem.WinnerId?.ToString() ?? "None")}{Protocol.SEPARATOR}{activeItem.CurrentPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}";
+                                BroadcastToRoom(room.Id, resultMsg);
+                                Console.WriteLine($"Room {room.Id}: Item {activeItem.Id} SOLD to User {activeItem.WinnerId}");
+
+                                _roomTimers[room.Id] = 0; // Trigger tìm item tiếp theo ở vòng lặp sau
+                                _roomWarnings[room.Id] = 0;
                             }
                         }
                     }
@@ -273,22 +270,22 @@ namespace AuctionServer.Network
         {
             try
             {
-                using (var db = new AuctionDbContext())
+                var rooms = DataStorage.Rooms
+                    .Include(r => r.Creator)
+                    .ToList();
+                
+                string roomData = string.Join(";", rooms.Select(r => $"{r.Id},{r.Name},{r.Status},{r.StartTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)},{r.Creator?.FullName}"));
+                string message = $"{Protocol.RES_ROOMS}{Protocol.SEPARATOR}{roomData}";
+
+                List<ClientHandler> targets;
+                lock (_clientsLock)
                 {
-                    var rooms = db.Rooms.Include(r => r.Creator).ToList();
-                    string roomData = string.Join(";", rooms.Select(r => $"{r.Id},{r.Name},{r.Status},{r.StartTime.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)},{r.Creator?.FullName}"));
-                    string message = $"{Protocol.RES_ROOMS}{Protocol.SEPARATOR}{roomData}";
+                    targets = _allClients.ToList();
+                }
 
-                    List<ClientHandler> targets;
-                    lock (_clientsLock)
-                    {
-                        targets = _allClients.ToList();
-                    }
-
-                    foreach (var client in targets)
-                    {
-                        client.SendMessage(message);
-                    }
+                foreach (var client in targets)
+                {
+                    client.SendMessage(message);
                 }
             }
             catch (Exception ex)
